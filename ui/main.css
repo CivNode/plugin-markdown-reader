@@ -1,0 +1,117 @@
+/* Markdown Reader — ui/main.css
+ *
+ * Minimal styling for the preview panel.
+ * All colours derive from CivNode CSS variables for full theme compatibility.
+ */
+
+:root {
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--text-base, 0.9375rem);
+  line-height: 1.7;
+  color: var(--color-ink, #1a1a1a);
+  background: var(--color-surface, #fff);
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+}
+
+#preview {
+  max-width: 68ch;
+}
+
+/* Headings */
+#preview h1,
+#preview h2,
+#preview h3,
+#preview h4,
+#preview h5,
+#preview h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.4em;
+  color: var(--color-ink, #1a1a1a);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#preview h1 { font-size: 1.6em; }
+#preview h2 { font-size: 1.3em; }
+#preview h3 { font-size: 1.1em; }
+
+/* Paragraphs + lists */
+#preview p,
+#preview ul,
+#preview ol,
+#preview dl {
+  margin-top: 0;
+  margin-bottom: 0.85em;
+}
+
+#preview li + li {
+  margin-top: 0.2em;
+}
+
+/* Code */
+#preview code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875em;
+  background: var(--color-surface-alt, rgba(0, 0, 0, 0.05));
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+#preview pre {
+  background: var(--color-surface-alt, rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.1));
+  border-radius: 4px;
+  padding: 0.85em 1em;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+#preview pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.85em;
+}
+
+/* Blockquotes */
+#preview blockquote {
+  border-left: 3px solid var(--color-accent, #6c63ff);
+  margin-left: 0;
+  padding-left: 1em;
+  color: var(--color-ink-muted, #555);
+}
+
+/* Horizontal rules */
+#preview hr {
+  border: none;
+  border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.1));
+  margin: 1.5em 0;
+}
+
+/* Links */
+#preview a {
+  color: var(--color-accent, #6c63ff);
+}
+
+/* Error state */
+p.error {
+  color: var(--color-danger, #c0392b);
+  font-style: italic;
+}

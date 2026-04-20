@@ -1,0 +1,31 @@
+{
+  "id": "quark.markdown-reader",
+  "name": "Markdown Reader",
+  "version": "0.1.0",
+  "engine_min": "1.0.0",
+  "ui_entry": "ui/index.html",
+  "contribution_points": ["webviews", "commands", "menus"],
+  "capabilities": {
+    "fs_read": ["**/*.md"],
+    "fs_write": [],
+    "exec": [],
+    "network": "none"
+  },
+  "description": "Live-render markdown files side-by-side with the editor. Uses CivNode's built-in renderer — no external library.",
+  "license": "MIT",
+  "homepage": "https://github.com/CivNode/plugin-markdown-reader",
+  "commands": [
+    { "id": "markdown-reader.open", "title": "Open Markdown Preview" }
+  ],
+  "menus": [
+    {
+      "location": "editor.toolbar",
+      "command": "markdown-reader.open",
+      "title": "Preview",
+      "when": "resourceExtname == .md"
+    }
+  ],
+  "webviews": [
+    { "id": "markdown-reader.panel", "title": "Preview", "location": "right" }
+  ]
+}
